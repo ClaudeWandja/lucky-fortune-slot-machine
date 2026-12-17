@@ -1,87 +1,66 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
+# ---------- Dossiers de build (CMake / Visual Studio / CLion) ----------
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
 out/
+Debug/
+Release/
+x64/
+x86/
 
-# CMake generated files
+# ---------- Fichiers générés par CMake ----------
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
+CTestTestfile.cmake
 Makefile
 install_manifest.txt
 compile_commands.json
-
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
+CMakeSettings.json
+CMakeUserPresets.json
 Testing/
-.cache/
 
-# Compiled files
-*.exe
-*.dll
+# ---------- Fichiers compilés ----------
 *.o
 *.obj
 *.a
 *.lib
-*.pdb
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
 
-# IDE
+# ---------- Fichiers de débogage et d'éditeur de liens ----------
+*.pdb
+*.ilk
+*.idb
+*.dwo
+*.pch
+*.gch
+*.d
+
+# ---------- IDE et caches ----------
 .vs/
 .idea/
 .vscode/
+.cache/
+ipch/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.sdf
 
-# System files
+# ---------- Fichiers temporaires et système ----------
+*.tmp
+*.log
+*.bak
+*.swp
 .DS_Store
 Thumbs.db
+
+# ---------- Gestionnaire de paquets ----------
+vcpkg_installed/
