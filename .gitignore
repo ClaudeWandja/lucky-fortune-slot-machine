@@ -429,5 +429,3 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/windows
-/exercices/01-random-symbols/01-random-symbols/x64
-exercices/01-random-symbols/01-random-symbols/x64/Debug/01-random-symbols.cpp.obj.dt.d.json
