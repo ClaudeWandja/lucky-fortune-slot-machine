@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="01-random-symbols/01-random-symbols.vcxproj" Id="fdac62b2-d203-4e2b-a03a-6c01756164e5" />
+</Solution>
