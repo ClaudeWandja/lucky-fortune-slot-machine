@@ -25,11 +25,11 @@ std::mt19937& generator()
     return gen;
 }
 
-int generateNumber(int min, int max)
+int generateNumber(std::mt19937& gen, int min, int max)
 {
     std::uniform_int_distribution<int> dist(min, max);
 
-    return dist(generator());
+    return dist(gen);
 }
 
 std::string symbolToString(Symbol symbol)
@@ -53,6 +53,14 @@ std::string symbolToString(Symbol symbol)
     }
 }
 
+void showVector(std::vector<Symbol>& reel) 
+{
+    for (std::size_t i = 0; i < reel.size(); ++i) 
+    {
+         std::cout << i << ": " << symbolToString(reel[i]) << '\n';
+    }
+}
+
 std::vector<Symbol> generateReel(std::mt19937& gen) 
 {
     std::vector<Symbol> reel;
@@ -66,41 +74,45 @@ std::vector<Symbol> generateReel(std::mt19937& gen)
     reel.insert(reel.end(), 1, Symbol::DIAMOND);
     reel.insert(reel.end(), 1, Symbol::SEVEN);
 
-    //std::cout << "          AVANT LE SHUFFLE\n";
-    //
-    //for (std::size_t i = 0; i < reel.size(); ++i) {
-    //    std::cout << i << ": " << symbolToString(reel[i]) << '\n';
-    //}
+    std::cout << "          AVANT LE SHUFFLE\n";
+    
+    showVector(reel);
 
-    //std::shuffle(reel.begin(), reel.end(), gen);
+    std::shuffle(reel.begin(), reel.end(), gen);
 
-    //std::cout << "          APRES LE SHUFFLE\n";
+    std::cout << "          APRES LE SHUFFLE\n";
+    
+    showVector(reel);
 
-    //for (std::size_t i = 0; i < reel.size(); ++i) {
-    //    std::cout << i << ": " << symbolToString(reel[i]) << '\n';
-    //}
     return reel;
 }
 
 void testTirage(const std::vector<Symbol>& reel)
 {
     const int nbTirages = 100000;
+
     const int nbSymboles = static_cast<int>(Symbol::NONE); 
+
     const int maxReelIndex = static_cast<int>(reel.size()) - 1;
 
     // 1. Tableau de comptage initialisé à 0 pour chaque symbole
     std::vector<int> compteurs(nbSymboles, 0);
 
     // 2. Boucle de simulation sur le reel
-    for (int i = 0; i < nbTirages; ++i) {
-        int selectNumber = generateNumber(0, maxReelIndex);
+    for (int i = 0; i < nbTirages; ++i) 
+    {
+        int selectNumber = generateNumber(generator(), 0, maxReelIndex);
+
         Symbol s = reel[selectNumber];
+
         compteurs[static_cast<int>(s)]++;
     }
 
     // 3. Affichage des résultats en pourcentage avec le nom du symbole
-    for (int i = 0; i < nbSymboles; ++i) {
+    for (int i = 0; i < nbSymboles; ++i) 
+    {
         double pourcentage = (static_cast<double>(compteurs[i]) / nbTirages) * 100.0;
+
         std::cout << symbolToString(static_cast<Symbol>(i))
             << " : " << compteurs[i]
             << " fois (" << pourcentage << "%)\n";
@@ -110,27 +122,19 @@ void testTirage(const std::vector<Symbol>& reel)
 
 int main()
 {
-    std::vector<Symbol> reel = generateReel(generator());
+    std::vector<Symbol> reel1 = generateReel(generator());
+    std::vector<Symbol> reel2 = generateReel(generator());
+    std::vector<Symbol> reel3 = generateReel(generator());
 
-    testTirage(reel);
+    std::cout << "\n   TEST TIRAGE REEL 1\n";
+    
+    testTirage(reel1);
 
-    //std::vector<Symbol> pickedSymbol;
+    std::cout << "\n   TEST TIRAGE REEL 2\n";
 
-    //const int reelSize = reel.size() - 1;
+    testTirage(reel2);
 
-    //for (int i = 0; i < 3; i++) 
-    //{
-    //    int selectnumber = generateNumber(0, reelSize);
-    //    
-    //    std::cout << "\n" << selectnumber << "\n";
+    std::cout << "\n   TEST TIRAGE REEL 3\n";
 
-    //    Symbol s = reel[selectnumber];
-
-    //    pickedSymbol.push_back(s);
-    //}
-
-    //for (std::size_t i = 0; i < pickedSymbol.size(); ++i) {
-
-    //    std::cout << i << ": " << symbolToString(pickedSymbol[i]) << '\n';
-    //}
+    testTirage(reel3);
 }
