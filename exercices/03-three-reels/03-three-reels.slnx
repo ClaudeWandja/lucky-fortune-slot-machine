@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="03-three-reels/03-three-reels.vcxproj" Id="30a8789a-6152-4204-8d52-b66b5fc38f0a" />
+</Solution>
