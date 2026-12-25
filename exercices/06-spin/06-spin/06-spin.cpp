@@ -39,7 +39,7 @@ struct PayoutMultipliers
 struct Player    
 {
     int credits = 1000;
-    int bet = 10;
+    int bet = 100;
     int spins = 0;
     int winningSpins = 0;
     int biggestGain = 0;
@@ -58,7 +58,17 @@ struct SpinResult
     std::vector<PickedSymbols> grid;
 };
 
+// just for some tests not include in the project
+struct TestData
+{
+    int bet;
+    int credits;
+    std::array<int, REEL_COUNT> pos;
+};
+
 const int symbolNumber = 6;
+
+const int REEL_LENGTH = 20;    // 
 
 const PayoutMultipliers mutipliers;
 
@@ -114,6 +124,18 @@ int generateNumber(std::mt19937& gen, int min, int max)
     std::uniform_int_distribution<int> dist(min, max);
 
     return dist(gen);
+}
+
+std::array<int, REEL_COUNT> generatePositions(std::mt19937& gen)
+{
+    std::array<int, REEL_COUNT> positions;
+
+    for (int i = 0; i < REEL_COUNT; i++)
+    {
+        positions.at(i) = generateNumber(gen, 0, REEL_LENGTH - 1);
+    }
+
+    return positions;
 }
 
 std::vector<Symbol> generateReel(std::mt19937& gen)
@@ -273,7 +295,7 @@ bool isGameOver(const Player& player)
 
 void lowerBetIfNeeded(Player& player)
 {
-    if (player.bet >= player.credits)
+    if (player.bet >= player.credits || player.credits >= ALLOWED_BETS.back())
     {
         for (size_t i = ALLOWED_BETS.size(); i > 0; i--)
         {
@@ -284,17 +306,13 @@ void lowerBetIfNeeded(Player& player)
             }
         }
     }
+
     player.bet = ALLOWED_BETS.front();
 }
 
 void resetPlayer(Player& player)
 {
     player = {};
-}
-
-void randomSpin()
-{
-
 }
 
 SpinResult plannedSpin(Player& player, std::vector<std::vector<Symbol>>& reels, const std::array<int, REEL_COUNT>& positions)
@@ -334,90 +352,72 @@ SpinResult plannedSpin(Player& player, std::vector<std::vector<Symbol>>& reels, 
     return result;
 }
 
+SpinResult randomSpin(Player& player, std::vector<std::vector<Symbol>>& reels, const std::array<int, REEL_COUNT>& positions, std::mt19937& gen)
+{
+
+    for (int i = 0; i < REEL_COUNT; i++)
+    {
+        reels.push_back(generateReel(gen));
+    }
+
+    return plannedSpin(player, reels, positions);
+
+}
+
 void showPosition(const std::array<int, REEL_COUNT>& position) 
 {
     std::cout << "{ " << position.at(0) << ", " << position.at(1) << ", "
               << position.at(2) << " } \n";
 }
 
-// just for some tests not include in the project
-struct TestData
+void testPlannedSpin(Player& player, std::vector<std::vector<Symbol>>& reels) 
 {
-    int bet;
-    int credits;
-    std::array<int, REEL_COUNT> pos;
-};
 
-int main()
-{
-   
-    std::vector<std::vector<Symbol>> reels;
-
-    Player player;
-
-    std::vector<std::array<int, REEL_COUNT>> positions =
+    std::vector<Symbol> reel1 = 
     {
-        { 0, 3, 6 }, { 1, 5, 10}, { 2, 7, 13 },
-        {4, 11, 17}, { 8, 8, 8 }, {15, 15, 15},
-        { 0, 3, 1 }, { 1, 2, 4 }, { 19, 0, 5 },
-        { 0, 0, 0 }, {19, 19, 19}
-    };
-
-    std::vector<Symbol> reel1 = {
-    Symbol::CHERRY,  // 0
-    Symbol::LEMON,   // 1
-    Symbol::BELL,    // 2
-    Symbol::CHERRY,  // 3
-    Symbol::GRAPE,   // 4
-    Symbol::LEMON,   // 5
-    Symbol::CHERRY,  // 6
-    Symbol::BELL,    // 7
-    Symbol::DIAMOND, // 8
-    Symbol::CHERRY,  // 9 
-    Symbol::LEMON,   // 10
-    Symbol::GRAPE,   // 11
-    Symbol::CHERRY,  // 12
-    Symbol::BELL,    // 13
-    Symbol::LEMON,   // 14
-    Symbol::SEVEN,   // 15
-    Symbol::CHERRY,  // 16
-    Symbol::GRAPE,   // 17
-    Symbol::LEMON,   // 18
-    Symbol::BELL     // 19
+        Symbol::CHERRY,  // 0
+        Symbol::LEMON,   // 1
+        Symbol::BELL,    // 2
+        Symbol::CHERRY,  // 3
+        Symbol::GRAPE,   // 4
+        Symbol::LEMON,   // 5
+        Symbol::CHERRY,  // 6
+        Symbol::BELL,    // 7
+        Symbol::DIAMOND, // 8
+        Symbol::CHERRY,  // 9 
+        Symbol::LEMON,   // 10
+        Symbol::GRAPE,   // 11
+        Symbol::CHERRY,  // 12
+        Symbol::BELL,    // 13
+        Symbol::LEMON,   // 14
+        Symbol::SEVEN,   // 15
+        Symbol::CHERRY,  // 16
+        Symbol::GRAPE,   // 17
+        Symbol::LEMON,   // 18
+        Symbol::BELL     // 19
     };
 
     for (int i = 0; i < REEL_COUNT; i++)
     {
         reels.push_back(reel1);
     }
-    
-    std::cout << "          PLANNED SPIN \n";
-    
-    /*
-    for (int i = 0; i < positions.size(); i++)
+
+    std::vector<std::array<int, REEL_COUNT>> positions =
     {
-        std::cout << "\nPOUR LA POSITION ";
+        { 0, 3, 6 },{ 1, 5, 10 },{ 2, 7, 13 },
+        { 4, 11, 17 },{ 8, 8, 8 },{ 15, 15, 15 },
+        { 0, 3, 1 },{ 1, 2, 4 },{ 19, 0, 5 },
+        { 0, 0, 0 },{ 19, 19, 19 }
+    };
 
-        showPosition(positions[i]);
-
-        SpinResult result = plannedSpin(player, reels, positions[i]);
-
-        std::cout <<"Solde: " << player.credits << "\nMise: " << result.bet << "\nGain: " << result.gain;
-        
-        std::cout << "\nGrille: \n";
-
-        showGrid(result.grid);
-    }
-    */
-
-    std::vector<TestData> testCases = 
+    std::vector<TestData> testCases =
     {
         /*bet , credits, pos{}*/
-        { 5, 10,{1,2,4} },
-        {player.bet, 9,{ 1,2,4 } },
-        {100, 60,{ 1,2,4 } },
-        {100, 100,{ 1,2,4 } },
-        {100, 150,{ 1,2,4 } },
+        { 5, 10,{ 1,2,4 } },
+        { player.bet, 9,{ 1,2,4 } },
+        { 100, 60,{ 1,2,4 } },
+        { 100, 100,{ 1,2,4 } },
+        { 100, 150,{ 1,2,4 } },
     };
 
     for (const TestData& testCase : testCases)
@@ -436,9 +436,9 @@ int main()
         SpinResult result = plannedSpin(player, reels, position);
         lowerBetIfNeeded(player);
 
-        std::cout << "\nMise effectuee: " << result.bet << "\nMise totale: " << player.totalBet 
+        std::cout << "\nMise effectuee: " << result.bet << "\nMise totale: " << player.totalBet
             << "\nNouveau solde: " << player.credits << "\nGain: " << result.gain
-            <<"\nNouvelle mise possible : " << player.bet;
+            << "\nNouvelle mise possible : " << player.bet;
 
         std::cout << "\nGrille: \n";
 
@@ -450,6 +450,57 @@ int main()
         }
         resetPlayer(player);
     }
+}
 
+void testRandomSpin(Player& player, std::vector<std::vector<Symbol>>& reels, std::mt19937& gen)
+{
+    int drawCount = 50;
+
+    for (int i = 0; i < drawCount; i++)
+    {
+        std::array<int, REEL_COUNT> positions = generatePositions(gen);
+
+        std::cout << "\nPOUR LA POSITION ";
+
+        showPosition(positions);
+
+        std::cout << "Ancien solde: " << player.credits;
+        std::cout << "\nMise Voulue: " << player.bet;
+
+        SpinResult result = randomSpin(player, reels, positions, gen);
+
+        lowerBetIfNeeded(player);
+
+        std::cout << "\nMise effectuee: " << result.bet << "\nMise totale: " << player.totalBet
+            << "\nNouveau solde: " << player.credits << "\nGain: " << result.gain
+            << "\nNouvelle mise possible : " << player.bet;
+
+        std::cout << "\nGrille: \n";
+
+        showGrid(result.grid);
+
+        if (isGameOver(player))
+        {
+            std::cout << "\nGAME OVER\n";
+        }
+
+        //resetPlayer(player);
+    }
+}
+
+int main()
+{
+   
+    std::vector<std::vector<Symbol>> reels;
+
+    Player player;
+
+    //std::cout << "          PLANNED SPIN \n";
+    //
+    //testPlannedSpin(player, reels);
+
+    std::cout << "          RANDOM SPIN \n";
+
+    testRandomSpin(player, reels, generator());
     
 }
