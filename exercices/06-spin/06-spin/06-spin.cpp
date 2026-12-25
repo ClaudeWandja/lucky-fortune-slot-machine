@@ -495,12 +495,14 @@ int main()
 
     Player player;
 
+    std::mt19937& gen = generator();
+
     //std::cout << "          PLANNED SPIN \n";
     //
     //testPlannedSpin(player, reels);
 
     std::cout << "          RANDOM SPIN \n";
 
-    testRandomSpin(player, reels, generator());
+    testRandomSpin(player, reels, gen);
     
 }
