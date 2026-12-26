@@ -52,7 +52,7 @@ TEST_CASE("Reel: two neighbouring positions never hold the same symbol")
 	}
 }
 
-TEST_CASE("Reel: reading in the middle of the strio")
+TEST_CASE("Reel: reading in the middle of the strip")
 {
 	const VisibleSymbols v = getVisibleSymbols(reel, 7);
 
@@ -79,11 +79,11 @@ TEST_CASE("Reel: downward wrap-around")
 	CHECK(symbolToString(v.bottom) == "Cherry"); // position 0
 }
 
-TEST_CASE("Reel: overall coherencefor every position")
+TEST_CASE("Reel: overall coherence for every position")
 {
 	for (int pos = 0; pos < REEL_LENGTH; pos++)
 	{
-		const Symbol expectedTop = (pos == 0) ? reel[REEL_LENGTH - 2] : reel[pos - 1];
+		const Symbol expectedTop = (pos == 0) ? reel[REEL_LENGTH - 1] : reel[pos - 1];
 		const Symbol expectedBottom = (pos == REEL_LENGTH - 1) ? reel[0] : reel[pos + 1];
 
 		const VisibleSymbols v = getVisibleSymbols(reel, pos);

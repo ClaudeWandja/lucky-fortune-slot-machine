@@ -7,9 +7,9 @@ const std::vector<Symbol>& getReel()
     static const std::vector<Symbol> reel =
     {
         Symbol::CHERRY,  // 0
-        Symbol::CHERRY,   // 1
+        Symbol::LEMON,   // 1
         Symbol::BELL,    // 2
-        Symbol::LEMON,  // 3
+        Symbol::CHERRY,  // 3
         Symbol::GRAPE,   // 4
         Symbol::LEMON,   // 5
         Symbol::CHERRY,  // 6
@@ -18,14 +18,14 @@ const std::vector<Symbol>& getReel()
         Symbol::CHERRY,  // 9 
         Symbol::LEMON,   // 10
         Symbol::GRAPE,   // 11
-        Symbol::LEMON,  // 12
+        Symbol::CHERRY,  // 12
         Symbol::BELL,    // 13
         Symbol::LEMON,   // 14
         Symbol::SEVEN,   // 15
-        Symbol::BELL,  // 16
+        Symbol::CHERRY,  // 16
         Symbol::GRAPE,   // 17
         Symbol::LEMON,   // 18
-        Symbol::CHERRY     // 19
+        Symbol::BELL     // 19
     };
 
     return reel;
