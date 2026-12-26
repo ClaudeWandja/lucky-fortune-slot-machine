@@ -15,8 +15,8 @@ can be unit-tested without opening a window.
 
 | Module | Responsibility | Prototyped in | Status |
 |---|---|---|---|
-| `Symbol` | The six symbols and their names | exercise 01 | planned |
-| `Reel` | Fixed 20-position strip, visible symbols with wrap-around | exercises 02 and 03 | planned |
+| `Symbol` | The six symbols and their names | exercise 01 | Done |
+| `Reel` | Fixed 20-position strip, visible symbols with wrap-around | exercises 02 and 03 | Done |
 | `PayoutCalculator` | Payout multipliers and combination detection | exercise 04 | planned |
 | `Player` | Balance, allowed bets, statistics, game over | exercise 05 | planned |
 | `SlotMachine` | One complete spin, random or with fixed positions | exercise 06 | planned |
