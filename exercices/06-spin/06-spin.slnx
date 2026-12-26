@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="06-spin/06-spin.vcxproj" Id="f6023b8e-3ee7-4cd8-9335-d045197930f8" />
+</Solution>

@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="02-weighted-reel/02-weighted-reel.vcxproj" Id="d0743f6d-583f-48e1-8ffe-d0d7de38a795" />
+</Solution>
