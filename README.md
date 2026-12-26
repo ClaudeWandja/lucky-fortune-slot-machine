@@ -70,14 +70,20 @@ logic library and the graphical interface.
 
 ```
 lucky-fortune-slot-machine/
-├─ exercices/
-│  ├─ 01-random-symbols/
-│  ├─ 02-weighted-reel/
-│  ├─ 03-three-reels/
-│  └─ 04-payout/
-├─ .gitignore
-├─ LICENSE
-└─ README.md
+├─ exercices/                 (Unchanged)
+├─ logic/
+│  ├─ CMakeLists.txt
+│  ├─ README.md
+│  ├─ Symbol.h / Symbol.cpp
+│  ├─ Reel.h / Reel.cpp
+│  ├─ PayoutCalculator.h / PayoutCalculator.cpp
+│  ├─ Player.h / Player.cpp
+│  └─ SlotMachine.h / SlotMachine.cpp
+├─ tests/
+│  ├─ CMakeLists.txt
+│  └─ logic_tests.cpp
+├─ CMakeLists.txt             (new one, to the root)
+└─ ...
 ```
 
 ## Roadmap
