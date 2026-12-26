@@ -37,10 +37,12 @@ logic library and the graphical interface.
 
 | Exercise | Topic | What it validates |
 |---|---|---|
-| `01-random-symbols` | Random symbol draw | Random generator created once, `enum class` symbols, even distribution (about 16.7% each) |
-| `02-weighted-reel` | Weighted 20-position strip | Rare symbols come out less often: observed frequencies within +/- 1 point of the expected ones |
-| `03-three-reels` | Three reels and neighbours | Top / middle / bottom symbols with wrap-around, 0 read errors over 100,000 spins, about 5.4% three of a kind, about 18.9% exactly two cherries |
-| `04-payout` | Payout calculation | 22 / 22 test cases pass, return rate converges to the theoretical value |
+| `01-random-symbols` | Random symbol draw | One random generator created once, even distribution |
+| `02-weighted-reel` | Weighted 20-position strip | Observed frequencies within +/- 1 point of the expected ones |
+| `03-three-reels` | Three reels and neighbours | Top / middle / bottom symbols with wrap-around, 0 read errors |
+| `04-payout` | Payout calculation | 22 test cases, return rate converges to about 93% |
+| `05-player` | Player balance and bets | Allowed bets, refusals that change nothing, game over, automatic bet lowering |
+| `06-spin` | Complete spin with fixed positions | Reels + payout + player assembled, deterministic test table |
 
 ### Simulation results (exercise 04)
 
@@ -85,7 +87,7 @@ lucky-fortune-slot-machine/
 - [x] Exercise 03: three reels
 - [x] Exercise 04: payout calculation and return rate simulation
 - [x] Exercise 05: player (balance, bet selection)
-- [ ] Exercise 06: complete spin
+- [x] Exercise 06: complete spin
 - [ ] Game logic library with unit tests
 - [ ] SFML: window, scenes, buttons, reel animation, sounds
 - [ ] Menu, rules and payouts screen, settings, statistics, save and load
@@ -93,5 +95,5 @@ lucky-fortune-slot-machine/
 
 ## Credits and license
 
-Code by [your name]. See [LICENSE](LICENSE).
+Code by Claude. See [LICENSE](LICENSE).
 Graphic and sound credits will be listed here once assets are added.
