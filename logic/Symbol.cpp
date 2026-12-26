@@ -1,4 +1,4 @@
-#include "Symbol.h"
+#include "logic/Symbol.h"
 
 Symbol symbolFromIndex(int index)
 {

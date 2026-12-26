@@ -1,1 +1,1 @@
-#include "SlotMachine.h"
+#include "logic/SlotMachine.h"
