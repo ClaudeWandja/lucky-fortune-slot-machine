@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Symbol.h"
-
 #include <vector>
 
 struct VisibleSymbols
@@ -12,7 +11,10 @@ struct VisibleSymbols
 };
 
 // The fixed strip shared by the three reels (REEL_LENGTH symbols).
-constexpr int REEL_LENGTH = 20;
+inline constexpr int REEL_LENGTH = 20;
+
+// The fixed number of reels in the game
+inline constexpr int REEL_COUNT = 3;
 
 const std::vector<Symbol>& getReel();
 
@@ -20,3 +22,6 @@ const std::vector<Symbol>& getReel();
 // The strip wraps around. Throws std::out_of_range if position is not in [0, reel.size() - 1].
 VisibleSymbols getVisibleSymbols(const std::vector<Symbol>& reel, int position);
 
+// Symbol table for a reel displayed on screen
+// By using the name "Grid" we avoid having to rewrite std::array<VisibleSymbols, REEL_COUNT>
+using Grid = std::array<VisibleSymbols, REEL_COUNT>;
