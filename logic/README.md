@@ -19,6 +19,8 @@ can be unit-tested without opening a window.
 | `Reel` | Fixed 20-position strip, visible symbols with wrap-around | exercises 02 and 03 | Done |
 | `PayoutCalculator` | Payout multipliers and combination detection | exercise 04 | done |
 | `Player` | Balance, allowed bets, statistics, game over | exercise 05 | done |
+| `PayoutCalculator` | Payout multipliers and combination detection | exercise 04 | Done |
+| `Player` | Balance, allowed bets, statistics, game over | exercise 05 | planned |
 | `SlotMachine` | One complete spin, random or with fixed positions | exercise 06 | planned |
 
 ## Game rules reference

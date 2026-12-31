@@ -12,7 +12,7 @@ enum class Symbol
     NONE,        //  Invalid symbol. Must stay the LAST value: it is used to count the symbols.
 };
 
-const int SYMBOL_COUNT = 6;
+inline const int SYMBOL_COUNT = 6;
 
 Symbol symbolFromIndex (int index);
 
