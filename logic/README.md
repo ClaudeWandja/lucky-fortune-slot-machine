@@ -20,8 +20,8 @@ can be unit-tested without opening a window.
 | `PayoutCalculator` | Payout multipliers and combination detection | exercise 04 | done |
 | `Player` | Balance, allowed bets, statistics, game over | exercise 05 | done |
 | `PayoutCalculator` | Payout multipliers and combination detection | exercise 04 | Done |
-| `Player` | Balance, allowed bets, statistics, game over | exercise 05 | planned |
-| `SlotMachine` | One complete spin, random or with fixed positions | exercise 06 | planned |
+| `Player` | Balance, allowed bets, statistics, game over | exercise 05 | Done |
+| `SlotMachine` | One complete spin, random or with fixed positions | exercise 06 | Done |
 
 ## Game rules reference
 

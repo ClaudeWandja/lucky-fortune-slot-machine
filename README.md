@@ -94,7 +94,7 @@ lucky-fortune-slot-machine/
 - [x] Exercise 04: payout calculation and return rate simulation
 - [x] Exercise 05: player (balance, bet selection)
 - [x] Exercise 06: complete spin
-- [ ] Game logic library with unit tests
+- [x] Game logic library with unit tests
 - [ ] SFML: window, scenes, buttons, reel animation, sounds
 - [ ] Menu, rules and payouts screen, settings, statistics, save and load
 - [ ] Screenshots and first release
