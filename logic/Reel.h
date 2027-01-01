@@ -1,13 +1,13 @@
 #pragma once
 
-#include "Symbol.h"
+#include "logic/Symbol.h"
 #include <vector>
 
 struct VisibleSymbols
 {
-    Symbol top;
-    Symbol middle;
-    Symbol bottom;
+    Symbol top = Symbol::NONE;
+    Symbol middle = Symbol::NONE;
+    Symbol bottom = Symbol::NONE;
 };
 
 // The fixed strip shared by the three reels (REEL_LENGTH symbols).

@@ -2,7 +2,6 @@
 
 #include <array>
 #include "logic/Reel.h"
-#include "logic/Symbol.h"
 
 // The middle symbol of each reel
 // By using the name "MiddleRow" we avoid having to rewrite std::array<Symbol, REEL_COUNT>
